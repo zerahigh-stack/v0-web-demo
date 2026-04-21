@@ -1,0 +1,172 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Background & Foreground */
+  --background: oklch(0.985 0.001 106.423); /* Warm off-white #FAFAF9 */
+  --foreground: oklch(0.147 0.004 49.25); /* Rich charcoal #1C1917 */
+  
+  /* Card - Glass morphism base */
+  --card: oklch(1 0 0 / 0.8);
+  --card-foreground: oklch(0.147 0.004 49.25);
+  
+  /* Popover */
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.147 0.004 49.25);
+  
+  /* Primary - Slate 700 for buttons */
+  --primary: oklch(0.334 0.02 257.092); /* #334155 */
+  --primary-foreground: oklch(1 0 0);
+  
+  /* Secondary - Slate 100 */
+  --secondary: oklch(0.968 0.003 264.532); /* #F1F5F9 */
+  --secondary-foreground: oklch(0.334 0.02 257.092);
+  
+  /* Muted - Slate 200 */
+  --muted: oklch(0.929 0.006 264.531); /* #E2E8F0 */
+  --muted-foreground: oklch(0.554 0.022 257.417); /* #64748B - Slate 500 */
+  
+  /* Accent - Luxury Gold */
+  --accent: oklch(0.769 0.124 85.806); /* #D4AF37 */
+  --accent-foreground: oklch(0.147 0.004 49.25);
+  
+  /* Destructive */
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(1 0 0);
+  
+  /* Borders & Input */
+  --border: oklch(0.929 0.006 264.531); /* Slate 200 */
+  --input: oklch(0.984 0.003 247.858); /* Slate 50 */
+  --ring: oklch(0.769 0.124 85.806); /* Gold focus ring */
+  
+  /* Charts */
+  --chart-1: oklch(0.769 0.124 85.806);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  
+  /* Radius */
+  --radius: 0.75rem;
+  
+  /* Sidebar */
+  --sidebar: oklch(0.985 0.001 106.423);
+  --sidebar-foreground: oklch(0.147 0.004 49.25);
+  --sidebar-primary: oklch(0.334 0.02 257.092);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.968 0.003 264.532);
+  --sidebar-accent-foreground: oklch(0.334 0.02 257.092);
+  --sidebar-border: oklch(0.929 0.006 264.531);
+  --sidebar-ring: oklch(0.769 0.124 85.806);
+  
+  /* Glass Morphism Tokens */
+  --glass-bg: oklch(1 0 0 / 0.7);
+  --glass-border: oklch(1 0 0 / 0.3);
+  --glass-blur: 12px;
+  --glass-shadow: 0 8px 32px oklch(0 0 0 / 0.08);
+  
+  /* Animation Tokens */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+}
+
+/* Light theme only - no dark mode for this luxury medspa design */
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+  
+  .glass-nav {
+    background: oklch(1 0 0 / 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  
+  .text-gradient-gold {
+    background: linear-gradient(135deg, oklch(0.769 0.124 85.806), oklch(0.85 0.1 85));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .btn-gold {
+    @apply bg-accent text-accent-foreground font-medium transition-all duration-300;
+    @apply hover:shadow-lg hover:shadow-accent/25 hover:scale-[1.02];
+    @apply focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2;
+  }
+  
+  .section-padding {
+    @apply px-4 py-20 md:px-6 md:py-28 lg:px-8 lg:py-32;
+  }
+  
+  .section-padding-compact {
+    @apply px-4 py-12 md:px-6 md:py-16 lg:px-8 lg:py-20;
+  }
+  
+  .content-width {
+    @apply mx-auto w-full max-w-7xl;
+  }
+}
